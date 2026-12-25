@@ -1,0 +1,42 @@
+/* Only what the shared behaviour needs. Every colour, font and layout belongs to the design's own style.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-width: 0; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, video, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+
+/* one picture per theme; the hidden one is never downloaded */
+:root[data-theme="light"] .on-dark, :root:not([data-theme="light"]) .on-light { display: none; }
+
+/* a silent preview over its still picture */
+[data-film] { position: relative; overflow: hidden; }
+[data-film] img, [data-film] video { width: 100%; height: 100%; object-fit: cover; }
+[data-film] video { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; pointer-events: none; }
+[data-film][data-playing] video { opacity: 1; }
+
+/* the film with sound */
+[data-player] { position: relative; }
+[data-player] video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+[data-player][data-started] [data-play] { display: none; }
+
+/* Calendly */
+[data-calendly] { position: relative; min-height: 700px; background: #fff; }
+[data-calendly] iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: light; opacity: 0; transition: opacity .5s; }
+[data-calendly][data-ready] iframe { opacity: 1; }
+[data-calendly] > div { position: absolute; inset: 0; display: grid; place-content: center; padding: 32px; text-align: center; color: #4d4d55; }
+[data-calendly][data-ready] > div { display: none; }
+[data-calendly] .when-waiting, .js [data-calendly] .when-off, [data-calendly] .when-slow, .js [data-calendly][data-slow] .when-waiting { display: none; }
+.js [data-calendly] .when-waiting, .js [data-calendly][data-slow] .when-slow { display: block; }
+
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 100; padding: 12px 18px; background: #fff; color: #111; border-radius: 6px; }
+.skip:focus { top: 12px; }

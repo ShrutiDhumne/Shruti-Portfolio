@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "studio/**",
+    // finished pages, written by a generator outside this repo
+    "public/**",
   ]),
 ]);
 

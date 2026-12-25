@@ -45,6 +45,18 @@ Every colour is written once, as `light-dark(light, dark)`, at the top of `globa
 1. **Nothing made up about the work.** Every claim about what was built, and every number about Shruti's results, has to be true and easy to defend in an interview.
 2. **Nothing real on the screens.** Every name, figure and message in the films and pictures is invented. Client names, client data and screenshots of real dashboards never go in this repo, including in comments, file names and commit messages. Projects appear under descriptive names, not the ones their owners use.
 
+## The other three designs
+
+The same content in three other looks, each at its own address, next to the main site:
+
+| Address | Design | Folder |
+|---|---|---|
+| `/metro-map/` | Metro map | `public/metro-map` |
+| `/retro-tv/` | Retro TV | `public/retro-tv` |
+| `/night-sky/` | Night sky | `public/night-sky` |
+
+These are finished pages, each folder complete with its own code, fonts and films. They're written by a generator that isn't in this repo, so a change made here by hand is lost the next time they're written. Search engines are asked not to list them. To take one offline, delete its folder.
+
 ## The films
 
 The films are drawn in code in `studio/`, then recorded frame by frame into `public/media/`, once per theme. A manager asks the questions and a guide answers them, over a quiet music bed.
