@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CalendarCheck, ChevronLeft, ChevronRight, Globe, Video } from "lucide-react";
-import { CALL, callNote, clock, dayName, dayOf, freeTimes, zone } from "@/lib/call";
+import { book, CALL, callNote, clock, dayName, dayOf, freeTimes, isFree, takenTimes, zone, type Span } from "@/lib/call";
 import { send, validate, type FormErrors } from "@/lib/form";
 import { profile } from "@/content/resume";
 
@@ -19,23 +19,35 @@ export function Booking() {
 }
 
 function Picker() {
-  const [times] = useState(() => freeTimes(Date.now()));
-  const byDay = useMemo(() => { const m = new Map<number, number[]>(); for (const t of times) { const d = dayOf(t); m.set(d, [...(m.get(d) ?? []), t]); } return m; }, [times]);
-  const days = [...byDay.keys()];
-  const [day, setDay] = useState(days[0]);
-  const [month, setMonth] = useState(() => { const d = new Date(days[0]); return new Date(d.getFullYear(), d.getMonth(), 1); });
+  const [offered] = useState(() => freeTimes(Date.now()));
+  const [taken, setTaken] = useState<Span[]>([]);
+  const [checked, setChecked] = useState(false); // the calendar has answered, or has had long enough
+  const byDay = useMemo(() => { const m = new Map<number, number[]>(); for (const t of offered) if (isFree(t, taken)) { const d = dayOf(t); m.set(d, [...(m.get(d) ?? []), t]); } return m; }, [offered, taken]);
+  const [pickedDay, setDay] = useState<number | null>(null);
+  const [pickedMonth, setMonth] = useState<Date | null>(null);
   const [time, setTime] = useState<number | null>(null);
   const [step, setStep] = useState<"time" | "you" | "done">("time");
   const [who, setWho] = useState({ name: "", email: "", about: "" });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [booked, setBooked] = useState(false);
   const trap = useRef<HTMLInputElement>(null); // people never see it, bots fill it in
   const uid = useId();
   const id = (k: string) => `${uid}-${k}`;
 
+  useEffect(() => {
+    let here = true;
+    const enough = setTimeout(() => setChecked(true), 5000);
+    takenTimes().then((t) => { if (here) { setTaken((had) => [...had, ...t]); setChecked(true); } });
+    return () => { here = false; clearTimeout(enough); };
+  }, []);
+
+  const day = pickedDay ?? byDay.keys().next().value ?? dayOf(offered[0]);
+  const month = pickedMonth ?? new Date(new Date(day).getFullYear(), new Date(day).getMonth(), 1);
+  const gone = time !== null && !isFree(time, taken); // someone else was quicker
   const y = month.getFullYear(), m = month.getMonth();
   const blanks = (month.getDay() + 6) % 7, length = new Date(y, m + 1, 0).getDate();
-  const first = new Date(days[0]), last = new Date(days[days.length - 1]);
+  const first = new Date(offered[0]), last = new Date(offered[offered.length - 1]);
   const before = y * 12 + m > first.getFullYear() * 12 + first.getMonth(), after = y * 12 + m < last.getFullYear() * 12 + last.getMonth();
   const today = dayOf(new Date());
 
@@ -48,11 +60,16 @@ function Picker() {
     e.preventDefault();
     if (status === "sending" || time === null) return;
     const values = { name: who.name, email: who.email, company: "", need: "A call", message: callNote(time, who.about) };
-    const { name, email } = validate(values);
+    const { name, email } = validate(values), bot = trap.current?.value ?? "";
     setErrors({ name, email });
     if (name || email) { document.getElementById(id(name ? "name" : "email"))?.focus(); return; }
     setStatus("sending");
-    try { await send(values, trap.current?.value ?? ""); setStatus("idle"); setStep("done"); } catch { setStatus("error"); }
+    const answer = bot ? "later" : await book({ at: time, name: who.name.trim(), email: who.email.trim(), about: who.about.trim() });
+    if (answer !== "later") setTaken((had) => [...had, [time, time + CALL.minutes * 60_000]]);
+    if (answer === "taken") { setStatus("idle"); return; }
+    /* The form keeps a record either way. Once the call is in the calendar, a missing record doesn't matter to the visitor. */
+    try { await send({ ...values, message: callNote(time, who.about, answer) }, bot); } catch { if (answer !== "booked") { setStatus("error"); return; } }
+    setBooked(answer === "booked"); setStatus("idle"); setStep("done");
   }
 
   if (step === "done" && time !== null) {
@@ -60,7 +77,9 @@ function Picker() {
       <div className="book-done" role="status">
         <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden><circle cx="32" cy="32" r="29" pathLength="1" /><path d="M20 33l8.5 8.5L45 24" pathLength="1" /></svg>
         <h2 tabIndex={-1} ref={arrive}>{dayName(time)}, {clock(time)}</h2>
-        <p>Thank you, {who.name.trim().split(/\s+/)[0]}. I’ll check the time and send the invite, with the meeting link, to {who.email.trim()}.</p>
+        {booked
+          ? <p>You’re booked, {who.name.trim().split(/\s+/)[0]}. Google is emailing the invite, with the meeting link, to {who.email.trim()}. If you can’t see it, look in spam.</p>
+          : <p>Thank you, {who.name.trim().split(/\s+/)[0]}. I’ll check the time and send the invite, with the meeting link, to {who.email.trim()}.</p>}
         <button type="button" className="btn btn-line" onClick={() => { setTime(null); setWho((v) => ({ ...v, about: "" })); setStep("time"); }}>Pick another time</button>
       </div>
     );
@@ -76,12 +95,13 @@ function Picker() {
         <ul>
           <li><Video size={18} aria-hidden /> Online video meeting</li>
           <li><Globe size={18} aria-hidden /> <span>Times are in your time zone, {zone().replaceAll("_", " ")}</span></li>
-          <li className="book-picked" data-on={time !== null || undefined} aria-live="polite"><CalendarCheck size={18} aria-hidden /> <span key={time}>{time === null ? "No time picked yet" : `${dayName(time)}, ${clock(time)}`}</span></li>
+          <li className="book-picked" data-on={(time !== null && !gone) || undefined} aria-live="polite"><CalendarCheck size={18} aria-hidden /> <span key={time}>{time === null || gone ? "No time picked yet" : `${dayName(time)}, ${clock(time)}`}</span></li>
         </ul>
       </div>
 
-      {step === "time" ? (
+      {step === "time" || gone ? (
         <div className="book-pick">
+          {gone && <p className="book-gone" role="alert" tabIndex={-1} ref={arrive}>Someone has just taken {clock(time)}. Please pick another time.</p>}
           <div className="book-month">
             <div className="book-bar">
               <h3 aria-live="polite">{new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(month)}</h3>
@@ -101,8 +121,9 @@ function Picker() {
           </div>
           <div className="book-times">
             <h3>{dayName(day)}</h3>
-            <div key={day}>
-              {(byDay.get(day) ?? []).map((t, i) => <button key={t} type="button" aria-pressed={t === time} style={css({ "--i": i })} onClick={() => { setTime(t); setStep("you"); }}>{clock(t)}</button>)}
+            {checked && !byDay.has(day) && <p>Nothing is free on this day any more.</p>}
+            <div key={day} aria-busy={!checked}>
+              {(byDay.get(day) ?? []).map((t, i) => <button key={t} type="button" disabled={!checked} aria-pressed={t === time} style={css({ "--i": i })} onClick={() => { setTime(t); setStep("you"); }}>{clock(t)}</button>)}
             </div>
           </div>
         </div>
@@ -122,7 +143,7 @@ function Picker() {
             <label htmlFor={id("about")}>What’s it about?<em> (optional)</em></label>
             <textarea id={id("about")} name="about" rows={3} value={who.about} onChange={set("about")} />
           </div>
-          <div className="form-end"><button type="submit" className="btn" disabled={status === "sending"}>{status === "sending" ? "Sending" : "Ask for this time"}</button></div>
+          <div className="form-end"><button type="submit" className="btn" disabled={status === "sending"}>{status === "sending" ? "Adding it to the calendar" : "Book this call"}</button></div>
           {status === "error" && <p role="alert" className="field-err">That didn’t send. Try again, or <a href={`mailto:${profile.email}?subject=${encodeURIComponent("A call")}&body=${encodeURIComponent(note)}`}>send it by email</a> instead.</p>}
         </form>
       )}

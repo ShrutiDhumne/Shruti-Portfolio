@@ -35,8 +35,32 @@ export const clock = (at: number, timeZone?: string) => new Intl.DateTimeFormat(
 /** Some browsers still use the old name for India's time zone. */
 export const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone.replace("Calcutta", "Kolkata");
 
-/** What Shruti reads in the message: India time first, then the visitor's. */
-export function callNote(at: number, about: string) {
+/** What Shruti reads in the message: India time first, then the visitor's, then whether anything is left to do. */
+export function callNote(at: number, about: string, state?: "booked" | "later") {
   const T = "Asia/Kolkata", end = at + CALL.minutes * MIN;
-  return [`Call: ${dayName(at, T)}, ${clock(at, T)} to ${clock(end, T)} India time.`, `For them: ${dayName(at)}, ${clock(at)} (${zone()}).`, about.trim() && `\n${about.trim()}`].filter(Boolean).join("\n");
+  return [`Call: ${dayName(at, T)}, ${clock(at, T)} to ${clock(end, T)} India time.`, `For them: ${dayName(at)}, ${clock(at)} (${zone()}).`,
+    state === "booked" && "It’s in your Google Calendar, and Google has sent them the invite.",
+    state === "later" && "NOT in your calendar yet. Check the time is free, then add it and send them the invite.",
+    about.trim() && `\n${about.trim()}`].filter(Boolean).join("\n");
+}
+
+/** Shruti's Google Calendar, through the script in scripts/calendar. It runs in Shruti's own Google account. */
+const CALENDAR = "https://script.google.com/macros/s/AKfycbzbwbMudNcQ8BslP0I9oWrONwyTobeoFEB8vXCgB3boXT6weREOeqCc2KS8zHVLxsDVgQ/exec";
+export type Span = [from: number, to: number];
+
+async function ask(init?: RequestInit): Promise<{ ok: boolean; why?: string; busy?: Span[] }> {
+  const answer = await fetch(CALENDAR, { ...init, signal: AbortSignal.timeout(20_000) });
+  return answer.json();
+}
+
+/** When the calendar is taken. If it can't be reached, every time is offered; it's checked again before anything is booked. */
+export const takenTimes = () => ask().then((r) => r.busy ?? []).catch((): Span[] => []);
+export const isFree = (at: number, taken: Span[]) => taken.every(([from, to]) => at >= to || at + CALL.minutes * MIN <= from);
+
+/** Adds the call to the calendar and has Google email the invite. "later" means it couldn't, so Shruti does both by hand. */
+export async function book(v: { at: number; name: string; email: string; about: string }): Promise<"booked" | "taken" | "later"> {
+  try {
+    const r = await ask({ method: "POST", body: JSON.stringify({ ...v, zone: zone() }) });
+    return r.ok ? "booked" : r.why === "taken" ? "taken" : "later";
+  } catch { return "later"; }
 }

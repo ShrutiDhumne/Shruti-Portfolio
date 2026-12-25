@@ -16,7 +16,7 @@ npm run build    # writes the finished site to out/
 npm start        # http://localhost:3400
 ```
 
-Needs Node 20.11 or newer. The result is plain files: no server, no cookies, no requests to other sites until someone sends the contact form.
+Needs Node 20.11 or newer. The result is plain files: no server, no cookies, no requests to other sites until someone sends the contact form or opens the call page.
 
 ## Change the avatar
 
@@ -79,7 +79,16 @@ Messages go into the Google Form **Portfolio website: new message** in Shruti's 
 
 If a message can't be sent, the text stays in the form and the visitor can send it by email instead.
 
-**Schedule a call**, in the bar and in the contact section, opens `/call/`. People pick a day and a time and leave their name and email. The request goes into the same Google Form, with "A call" under *What you need* and the time in India time first. It is a request, not a booking: it doesn't look at your calendar, so check the time is free and send the invite yourself. The days, hours and notice are at the top of `src/lib/call.ts`.
+**Schedule a call**, in the bar and in the contact section, opens `/call/`. People pick a day and a time and leave their name and email. The call goes straight into Shruti's Google Calendar with a Google Meet link, and Google emails the invite to the visitor. The same Google Form keeps a record, with "A call" under *What you need* and the time in India time first.
+
+The calendar part is a small script in Shruti's Google account: script.google.com, **Portfolio website: book a call**. Its code is in `scripts/calendar/`.
+
+- It tells the site which times are taken, never what they are taken by. To block a time, put anything in the calendar.
+- It only books times inside the hours, at most 3 a day for one person and 10 a day in all.
+- If it can't be reached, the request still goes into the form, marked **NOT in your calendar yet**.
+- To switch it off, open the script, then Deploy, Manage deployments, Archive. The booking page keeps working through the form.
+
+The days, hours and notice are at the top of `src/lib/call.ts` and again at the top of `scripts/calendar/Code.gs`. Change both. Then paste the script into script.google.com and choose Deploy, Manage deployments, Edit, New version, Deploy.
 
 ## Put it online
 
