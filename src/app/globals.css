@@ -395,72 +395,36 @@ p { text-wrap: pretty; }
 .page-call::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(48% 70% at 0% 78%, color-mix(in oklab, var(--glow-a) 44%, transparent), transparent 72%), radial-gradient(50% 76% at 100% 30%, color-mix(in oklab, var(--glow-b) 42%, transparent), transparent 72%); opacity: .7; }
 :root[data-theme="light"] .page-call { --muted: #43414b; }
 :root[data-theme="light"] .page-call::before { opacity: .9; }
-.book { position: relative; display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 500px; border-radius: 18px; background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--line-strong), 0 30px 60px -40px var(--shadow); }
-.book-wait { grid-column: 1 / -1; place-self: center; padding: 32px; text-align: center; }
-.js .book-wait { visibility: hidden; }
-.book a:not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
-.book h3 { font-size: 1.125rem; }
+/* 680px is as wide as Calendly gets, so its ribbon lands in the corner of the card */
+.book { position: relative; display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 680px); border-radius: 18px; overflow: clip; background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong), 0 30px 60px -40px var(--shadow); }
+.book a { text-decoration: underline; text-underline-offset: 4px; }
 .book-side { padding: 32px; border-right: 1px solid var(--line); }
 .book-side img { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, color-mix(in oklab, var(--violet) 70%, var(--bg)), color-mix(in oklab, var(--accent) 70%, var(--bg))); }
 .book-side h2 { font-size: 1.75rem; margin: 18px 0 20px; }
 .book-side li { display: flex; gap: 11px; padding-block: 8px; color: var(--muted); overflow-wrap: anywhere; }
 .book-side svg { flex: none; margin-top: 4px; color: var(--accent); }
-.book-side .book-picked { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.book-side .book-state { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
 .book-side [data-on] { color: var(--ink); font-weight: 520; }
 .book-side [data-on] > span { animation: up .5s var(--out); }
-.book-pick { display: grid; grid-template-columns: minmax(0, 1fr) 236px; animation: room .4s ease-out; }
-.book-month { padding: 32px; }
-.book-bar { display: flex; align-items: center; min-height: 44px; margin-bottom: 10px; }
-.book-bar h3 { margin-right: auto; }
-.book-bar button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; transition: background-color .2s; }
-.book-bar button:hover:enabled { background: color-mix(in oklab, var(--ink) 8%, transparent); }
-.book-bar button:disabled { opacity: .3; cursor: default; }
-.book-week, .book-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; row-gap: 6px; }
-.book-week { color: var(--muted); font-size: .9375rem; padding-block: 6px; }
-.book-days { animation: up .5s var(--out); }
-.book-days button { position: relative; width: min(48px, 90%); aspect-ratio: 1; border-radius: 50%; font-variant-numeric: tabular-nums; font-weight: 560; cursor: pointer; color: var(--ink); background: color-mix(in oklab, var(--accent) 16%, transparent); transition: background-color .25s, color .25s, transform .45s var(--out); }
-.book-days button:hover:enabled { background: color-mix(in oklab, var(--accent) 34%, transparent); transform: scale(1.07); }
-.book-days button:disabled { background: none; color: var(--muted); font-weight: 400; opacity: .62; cursor: default; }
-.book-days button[aria-pressed="true"] { background: var(--btn); color: #fff; }
-.book-days [data-today]::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: currentColor; }
-.book-times { position: relative; border-left: 1px solid var(--line); padding: 32px 0 0; }
-.book-times h3 { display: flex; align-items: center; min-height: 44px; padding-inline: 24px; margin-bottom: 10px; }
-.book-times > div { position: absolute; inset: 86px 0 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 44px), transparent); padding: 10px 24px 44px; display: grid; gap: 10px; align-content: start; }
-.book-times button { min-height: 48px; border-radius: 10px; font-weight: 520; font-variant-numeric: tabular-nums; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line-strong); animation: up .5s var(--out) backwards; animation-delay: calc(min(var(--i), 9) * 35ms); transition: background-color .2s, color .2s, box-shadow .2s, opacity .3s; }
-.book-times button:hover:enabled, .book-times button[aria-pressed="true"] { background: var(--btn); color: #fff; box-shadow: none; }
-/* until the calendar has said which times are taken */
-.book-times button:disabled { opacity: .38; cursor: default; }
-.book-times > p { padding-inline: 24px; color: var(--muted); }
-.book-gone { grid-column: 1 / -1; margin: 24px 32px 0; padding: 12px 16px; border-radius: 10px; background: color-mix(in oklab, var(--accent) 16%, transparent); font-weight: 520; }
-.book-gone:focus { outline: none; }
-.book-you { display: grid; gap: 18px; align-content: start; max-width: 560px; padding: 24px 32px 32px; animation: up .55s var(--out); }
-.book-you, .book-done { scroll-margin-block: 84px 20px; }
-.book-you h3:focus, .book-done h2:focus { outline: none; }
-.book-back { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted); cursor: pointer; }
-.book-back:hover { color: var(--ink); }
-.book-you textarea { min-height: 96px; }
-.book-done { grid-column: 1 / -1; display: grid; justify-items: center; align-content: center; gap: 14px; padding: 48px 24px; text-align: center; animation: up .6s var(--out); }
-.book-done p { color: var(--muted); max-width: 32em; overflow-wrap: anywhere; margin-bottom: 10px; }
-.book-done svg { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.book-done svg > * { stroke-dasharray: 1; animation: draw .7s var(--out) .1s backwards; }
-.book-done svg path { animation-delay: .5s; }
-@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } }
+.book-side .book-out { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 10px; color: var(--muted); }
+.book-side .book-out:hover { color: var(--ink); }
+.book-side .book-out svg { margin: 0; color: inherit; }
+.book-frame { position: relative; display: grid; scroll-margin-top: 84px; background: #fff; }
+.book-frame iframe { width: 100%; height: 100%; border: 0; color-scheme: light; opacity: 0; transition: opacity .5s; }
+.book-frame[data-ready] iframe { opacity: 1; }
+.book-wait { position: absolute; inset: 0; display: grid; place-content: center; padding: 32px; text-align: center; color: #5b5966; }
+.js .book-wait { animation: wait 1.4s ease-in-out infinite alternate; }
+.book-frame[data-ready] .book-wait { display: none; }
+@keyframes wait { to { opacity: .4; } }
+/* Calendly is white only. In the dark its colours are turned round: white becomes the card, black text becomes light, blue stays blue. */
+:root:not([data-theme="light"]) .book-frame { filter: invert(.925) hue-rotate(180deg); }
 @media (max-width: 980px) {
   .book { grid-template-columns: minmax(0, 1fr); }
   .book-side { border-right: 0; border-bottom: 1px solid var(--line); padding: 24px; }
-  .book-month { padding: 20px 24px; }
 }
 @media (max-width: 640px) {
   .book-side { padding: 20px; }
   .book-side h2 { margin: 14px 0 12px; }
-  .book-pick { grid-template-columns: minmax(0, 1fr); }
-  .book-month { padding: 14px 14px 20px; }
-  .book-bar { padding-left: 8px; }
-  .book-times { border-left: 0; border-top: 1px solid var(--line); padding: 14px 20px 20px; }
-  .book-times h3, .book-times > p { padding: 0; }
-  .book-gone { margin: 16px 20px 0; }
-  .book-times > div { position: static; padding: 0; overflow: visible; mask-image: none; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
-  .book-you { padding: 14px 20px 24px; }
 }
 
 .foot { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 1rem; }

@@ -14,6 +14,8 @@ export const profile = {
   role: "AI and backend developer",
   location: "Pune, India",
   email: "shrutidhumne29@gmail.com",
+  /** where calls are booked: shown inside the site at /call/ */
+  calendly: "https://calendly.com/shrutidhumne29/30min",
   linkedin: "https://www.linkedin.com/in/shruti-dhumne",
   linkedinLabel: "linkedin.com/in/shruti-dhumne",
   summary:
