@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static export: the whole site is HTML, CSS, JS and fonts self-hosted at build.
-  // There is no server, because there is nothing for a server to do — nothing this
-  // site computes ever leaves the visitor's tab.
+  // Static export: plain HTML, CSS, JS, fonts and films. There is no server.
   output: "export",
+  // /work/automatic-ads/ becomes /work/automatic-ads/index.html, which every static host serves.
+  trailingSlash: true,
   images: { unoptimized: true },
 };
 

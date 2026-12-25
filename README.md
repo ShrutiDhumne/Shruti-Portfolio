@@ -1,106 +1,98 @@
-# Shruti Dhumne — portfolio
+# Shruti Dhumne, portfolio
 
-A single-page portfolio, set like an essay: warm paper, ink, one deep rust red, and a lot of air.
-
-Motion is present but never announces itself — a 14px lift on scroll, an underline that grows from the left, a card that settles up a few pixels under the cursor. Nothing autoplays, nothing spins, nothing demands attention it hasn't earned.
-
----
+The site opens in the dark. Shruti's portrait is drawn in lines; a circle of light shows the face and follows the pointer, and scrolling turns the lights on. Then there's a corridor with eight doors, one per project. Each opens into that project's page: a short film you can play with sound, then how it works as you scroll. Experience has its own page, and the contact form emails every message to Shruti and keeps it. It always opens dark; the button in the bar switches to light.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # static export → ./out
+npm run dev      # http://localhost:3000, updates as you edit
 ```
 
-`npm run build` produces a fully static site in `out/`. There's no server — it's HTML, CSS, JS and self-hosted fonts.
+To see exactly what visitors would get:
 
-## Deploy (Render)
+```bash
+npm run build    # writes the finished site to out/
+npm start        # http://localhost:3400
+```
 
-[`render.yaml`](render.yaml) is a Render blueprint. It deploys as a **Static Site**:
+Needs Node 20.11 or newer. The result is plain files: no server, no cookies, no requests to other sites until someone sends the contact form.
 
-| | |
+## Change the avatar
+
+The avatar is a drawing made in code, not a photo. It's in `studio/avatar/avatar.mjs`, with the colours of the skin, hair, blazer and top at the start. After a change:
+
+```bash
+npm run avatar    # a few seconds, Mac only
+npm run build
+```
+
+To use a photo or another drawing instead, run `npm run portrait -- ~/Pictures/me.jpg` and build. It cuts out the background and finds the face on your Mac, so the picture never leaves your computer. Pick one that's waist up, facing the camera, in good light.
+
+## Change the words
+
+| What | Where |
 |---|---|
-| Build command | `npm ci && npm run build` |
-| Publish directory | `out` |
-| Node version | 22 (Next 16 needs ≥ 20.9) |
+| Projects: names, the line on each door, text, colours, order | `src/content/projects.ts` |
+| Jobs, results, education, links | `src/content/resume.ts` |
+| Headline and text on the front page | `src/app/page.tsx` |
+| Colours, type sizes, movement | `src/app/globals.css` |
 
-**To deploy:** on [Render](https://dashboard.render.com) → **New → Blueprint** → connect this repo. Render reads `render.yaml` and configures everything itself.
+Every colour is written once, as `light-dark(light, dark)`, at the top of `globals.css`. The site always opens dark. Pressing the sun or moon switches it until the page is loaded again.
 
-*(Or **New → Static Site** and enter the build command and publish directory by hand — same result.)*
+### Two rules for the content
 
-Every push to `main` redeploys. The blueprint also sets security headers and immutable caching for hashed assets.
+1. **Nothing made up about the work.** Every claim about what was built, and every number about Shruti's results, has to be true and easy to defend in an interview.
+2. **Nothing real on the screens.** Every name, figure and message in the films and pictures is invented. Client names, client data and screenshots of real dashboards never go in this repo, including in comments, file names and commit messages. Projects appear under descriptive names, not the ones their owners use.
 
-The same `out/` works unchanged on Netlify, GitHub Pages, Cloudflare Pages or S3 if you ever want to move.
+## The films
 
----
+The films are drawn in code in `studio/`, then recorded frame by frame into `public/media/`, once per theme. A manager asks the questions and a guide answers them, over a quiet music bed.
 
-## Structure
-
+```bash
+cd studio && npm install
+npm run preview                                # http://localhost:4310/?scene=automatic-ads&theme=dark&play
+node render.mjs automatic-ads --sheet          # a contact sheet, to check a change quickly
+node render.mjs --voices                       # speak new or changed lines, then write timings and captions
+node render.mjs automatic-ads                  # the film, its silent preview and its three pictures
 ```
-src/
-  app/          layout, page, fonts, design tokens (globals.css)
-  content/      resume.ts  ← the only source of facts
-  components/   Nav, Reveal
-  sections/     Hero · About · Work · Experience · Skills · Recognition · Contact
-```
 
-**Everything the page says about Shruti comes from `src/content/resume.ts`.** To change a fact, change it there — no copy is hard-coded in JSX.
+- **What is said** is in each scene, in the lines that start with `k.say`. The manager's lines end with a direction in plain words, such as "Worried, talking fast". It changes how he says it, so try different ones. After changing a line, run `--voices` first: the picture waits for the voices, so the timing depends on them.
+- **The guide's voice** comes with macOS. Apple's licence covers personal, non-commercial use.
+- **The manager's voice** is acted by [Qwen3-TTS](https://huggingface.co/Qwen), a free speech model (Apache 2.0) that runs on this Mac, so nothing is sent anywhere. No two takes are the same. `studio/takes.json` keeps the number of the best take for each line; change the number to hear another. The model needs a one-time download of about 2.9 GB:
 
-## The rule the content is held to
+  ```bash
+  python3 -m venv ~/.cache/portfolio-voice/venv
+  ~/.cache/portfolio-voice/venv/bin/pip install -U pip mlx-audio
+  ~/.cache/portfolio-voice/venv/bin/hf download mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit --local-dir ~/.cache/portfolio-voice/model
+  ```
 
-**No fabricated facts.** Only claims traceable to the résumé appear on the page. No invented metrics, repo URLs, file paths, or dates. Where a codebase is private, the site says what was built and with what — it does not link to something that isn't there.
+- Both voices are set at the top of `studio/sound.mjs`. To use your own recordings, that file is the only one to change.
+- **The music and interface sounds** are made from sine waves in the same file, so there is nothing to license. Films are mixed to -16 LUFS.
+- **Keep every film under a minute.** `--voices` prints a warning if one runs over.
 
-This matters because the site is sent to employers: an invented number is one you'd have to defend in an interview.
+Rendering needs `ffmpeg` and Google Chrome (or set `CHROME_PATH`). One film takes about a minute and a half for both themes on an M1 laptop. It runs one job at a time to keep the laptop cool; don't run a site build alongside it.
 
-## Design tokens
+## Contact form and calls
 
-| | |
-|---|---|
-| Paper | `#FAF9F7` — warm off-white, never pure white |
-| Ink | `#1A1A1A` (15.8:1) · soft `#4A463F` · muted `#6F6A61` |
-| Accent | `#A8402C` deep rust (6.4:1 on paper) |
-| Display | Instrument Serif |
-| Body | Inter |
-| Meta | JetBrains Mono — dates, indices, stack labels only |
+Messages go into the Google Form **Portfolio website: new message** in Shruti's Google account. Every answer is kept under **Responses**, and Google sends an email for each one. To see them as a table, press **Link to Sheets** there. The form's address and question numbers are in `src/lib/form.ts`.
 
-Fonts are self-hosted at build by `next/font`. **Zero external requests, zero cookies, zero storage.**
+If a message can't be sent, the text stays in the form and the visitor can send it by email instead.
 
-## Verified
+**Schedule a call**, in the bar and in the contact section, opens `/call/`. People pick a day and a time and leave their name and email. The request goes into the same Google Form, with "A call" under *What you need* and the time in India time first. It is a request, not a booking: it doesn't look at your calendar, so check the time is free and send the invite yourself. The days, hours and notice are at the top of `src/lib/call.ts`.
 
-Against the static export, not the dev server:
+## Put it online
 
-- **JavaScript disabled** → every section fully visible and readable (reveals are CSS-gated on a `js` class, so no-JS never hides content)
-- **`prefers-reduced-motion`** → all motion off, nothing stuck invisible
-- **390px** → no horizontal overflow, all touch targets ≥ 44px
-- **Keyboard** → skip link visible on Tab, everything reachable
-- **Contrast** → all 248 text nodes meet WCAG AA
-- **0** external requests · **0** cookies · **0** localStorage/sessionStorage
+`render.yaml` sets up a static site on [Render](https://dashboard.render.com): New, then Blueprint, then pick this repo. If the site is already connected there, **every push to `main` publishes it**. The `out/` folder also works on any other static host.
 
-## Contact form — connect it to your inbox (2 minutes)
+## Keep these true
 
-The site is a static export with no backend, so the form posts to [Web3Forms](https://web3forms.com), which emails submissions to you. Free, no server, no account.
+- With JavaScript off, every word is still there and the films still play.
+- With "reduce motion" on, nothing moves by itself: the lights are on and the doors stand in rows.
+- Every door is a plain link to its project page, and Back returns you to that door.
+- Nothing makes a sound until someone presses play.
+- No sideways scrolling at 390 px wide.
+- Everything works with a keyboard.
+- Only films you can see are playing.
 
-1. Go to **[web3forms.com](https://web3forms.com)** → enter your email → they send you an **access key**.
-2. **Local:** create `.env.local` in the project root:
-   ```
-   NEXT_PUBLIC_WEB3FORMS_KEY=your-key-here
-   ```
-3. **Render:** Dashboard → your service → **Environment** → add the same variable → redeploy.
-
-Until a key is set, the form still renders and validates, but tells the visitor to email you directly rather than silently swallowing their message. It never fails quietly.
-
-The form collects name, email, company, enquiry type and message, and has a honeypot field to absorb bots.
-
-## Things to add
-
-Deliberately absent rather than invented — all one-line edits in `src/content/resume.ts`:
-
-- A **GitHub URL** (not on the résumé, so the site doesn't fake one)
-- A **résumé PDF** — drop it in `public/` and link it from the nav
-- The **Automatic Ads live link** the résumé references
-
-## Stack
-
-Next.js 16 (App Router, static export) · React 19 · Tailwind v4 · TypeScript.
+Built with Next.js 16 (static export), React 19, TypeScript and Lenis. The typefaces are Anton, Geist and Instrument Serif.

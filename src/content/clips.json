@@ -1,0 +1,740 @@
+{
+ "sales-call-tracker": {
+  "duration": 43.94,
+  "from": 2.85,
+  "to": 40.74,
+  "captions": [
+   [
+    3,
+    "Six sales calls. Who turned up?"
+   ],
+   [
+    9.88,
+    "It looks for proof"
+   ],
+   [
+    13.03,
+    "Then it says what happened"
+   ],
+   [
+    18.28,
+    "Every call gets an answer and a reason"
+   ],
+   [
+    25.51,
+    "If it’s wrong, a person fixes it"
+   ],
+   [
+    30.53,
+    "It even checks the daily reports"
+   ],
+   [
+    37.73,
+    "One set of numbers for everyone"
+   ]
+  ],
+  "lines": [
+   [
+    0.7,
+    3.9,
+    "m",
+    "We had six sales calls today, and I have no idea who turned up!"
+   ],
+   [
+    4.24,
+    6.82,
+    "w",
+    "No need to ask around! Here’s the whole day."
+   ],
+   [
+    7.161,
+    9.49,
+    "m",
+    "Oh, nice! How does it know all that?"
+   ],
+   [
+    9.828,
+    12.66,
+    "w",
+    "It checks the calendar, the meeting room, the recording and the payment."
+   ],
+   [
+    12.881,
+    17.2,
+    "w",
+    "Mira joined, talked for forty two minutes, and paid! So that call is closed."
+   ],
+   [
+    17.535,
+    19.78,
+    "m",
+    "Really? Every call gets that?"
+   ],
+   [
+    20.122,
+    24.47,
+    "w",
+    "Every single one! Closed, moved or no-show, with the reason next to it."
+   ],
+   [
+    24.81,
+    26.33,
+    "m",
+    "But what if it gets one wrong?"
+   ],
+   [
+    26.673,
+    29.84,
+    "w",
+    "You change it and say why. It keeps your name on the change."
+   ],
+   [
+    30.185,
+    32.76,
+    "m",
+    "And the report my team types every evening?"
+   ],
+   [
+    33.102,
+    37.46,
+    "w",
+    "It checks that too! Leo typed two calls held. Only one happened."
+   ],
+   [
+    37.684,
+    39.5,
+    "w",
+    "So everyone works from the same numbers!"
+   ],
+   [
+    39.842,
+    42.33,
+    "m",
+    "Oh, I love it! No more arguing!"
+   ]
+  ]
+ },
+ "ad-attribution-platform": {
+  "duration": 39.58,
+  "from": 2.85,
+  "to": 36.38,
+  "captions": [
+   [
+    3,
+    "The ad platform says 41"
+   ],
+   [
+    6.03,
+    "The payments say 12"
+   ],
+   [
+    12.48,
+    "One buyer, two devices, one journey"
+   ],
+   [
+    20.81,
+    "See which page leads to a payment"
+   ],
+   [
+    29.11,
+    "So you know what to keep"
+   ]
+  ],
+  "lines": [
+   [
+    0.7,
+    5.49,
+    "m",
+    "Wait, the ad platform says this ad made forty one sales?"
+   ],
+   [
+    5.832,
+    6.92,
+    "w",
+    "Your payments say twelve."
+   ],
+   [
+    7.782,
+    11.94,
+    "m",
+    "Only twelve? Oh no. How can you tell?"
+   ],
+   [
+    12.282,
+    17.58,
+    "w",
+    "It follows each buyer! Mira clicked on her phone on Monday, and paid on her laptop on Wednesday."
+   ],
+   [
+    17.8,
+    19.62,
+    "w",
+    "Same email, so it’s one person!"
+   ],
+   [
+    19.959,
+    24.37,
+    "m",
+    "Oh, that’s clever! So which page should I send people to?"
+   ],
+   [
+    24.714,
+    28.02,
+    "w",
+    "The first page! Seventy eight percent of sales came through it."
+   ],
+   [
+    28.356,
+    30.12,
+    "m",
+    "Okay, so which ones do I keep?"
+   ],
+   [
+    30.464,
+    35.64,
+    "w",
+    "Keep these two! They bring in three to four times what they cost. This one loses money."
+   ],
+   [
+    35.977,
+    38.23,
+    "m",
+    "Ha! Then that one goes!"
+   ]
+  ]
+ },
+ "operations-command-center": {
+  "duration": 35.22,
+  "from": 2.85,
+  "to": 32.02,
+  "captions": [
+   [
+    2.8,
+    "Five apps to check, every morning"
+   ],
+   [
+    7.07,
+    "Connect them all, and add more any time"
+   ],
+   [
+    11.41,
+    "Now it’s one list"
+   ],
+   [
+    14.46,
+    "It marks the real requests"
+   ],
+   [
+    19.07,
+    "You say yes or no"
+   ],
+   [
+    26.53,
+    "On the board, with a name and a date"
+   ],
+   [
+    30.12,
+    "And the list is clear"
+   ]
+  ],
+  "lines": [
+   [
+    0.6,
+    4.76,
+    "m",
+    "Every single morning I check chat, email, messages, calls and my calendar!"
+   ],
+   [
+    4.984,
+    6.43,
+    "m",
+    "What if I missed something?"
+   ],
+   [
+    6.769,
+    11.37,
+    "w",
+    "Put them all in one place! And when you start using another app, connect that one too."
+   ],
+   [
+    11.708,
+    14.12,
+    "m",
+    "But that’s still so many messages!"
+   ],
+   [
+    14.457,
+    17.68,
+    "w",
+    "It reads them for you, and marks the ones where someone is waiting on you!"
+   ],
+   [
+    18.02,
+    21.39,
+    "m",
+    "Wait, will it start making tasks by itself?"
+   ],
+   [
+    21.726,
+    26.01,
+    "w",
+    "No. It suggests one, shows you the message it came from, and you decide!"
+   ],
+   [
+    26.234,
+    28.89,
+    "w",
+    "Say yes, and it’s on the board, with a name and a date!"
+   ],
+   [
+    29.234,
+    30.49,
+    "m",
+    "And when everything’s answered?"
+   ],
+   [
+    30.825,
+    33.4,
+    "w",
+    "The list is empty! You can get on with your day."
+   ]
+  ]
+ },
+ "customer-journey-portal": {
+  "duration": 39.42,
+  "from": 2.85,
+  "to": 36.22,
+  "captions": [
+   [
+    2.9,
+    "Four tools, four names. Same person?"
+   ],
+   [
+    7.69,
+    "Same person"
+   ],
+   [
+    9.79,
+    "One person, one story"
+   ],
+   [
+    13.46,
+    "Every sale comes with proof"
+   ],
+   [
+    21.08,
+    "The whole month, counted for you"
+   ],
+   [
+    28.99,
+    "And an honest look at every call"
+   ]
+  ],
+  "lines": [
+   [
+    0.7,
+    6.15,
+    "m",
+    "I’ve got a message, a form, a call and a payment! Is that four people?"
+   ],
+   [
+    6.487,
+    9.47,
+    "w",
+    "Nope! It’s one person. Mira!"
+   ],
+   [
+    9.687,
+    12.17,
+    "w",
+    "Here’s her whole story, from the first message to the money!"
+   ],
+   [
+    12.508,
+    15.69,
+    "m",
+    "Oh, wow! So whose sale is it?"
+   ],
+   [
+    16.028,
+    20.24,
+    "w",
+    "Leo’s! He sent the first reply, he took the call, and she paid a day later."
+   ],
+   [
+    20.578,
+    21.95,
+    "m",
+    "And can I see the whole month?"
+   ],
+   [
+    22.295,
+    28.15,
+    "w",
+    "Twelve hundred and forty messages came in! Thirty one people paid. And you can see where the rest dropped off."
+   ],
+   [
+    28.489,
+    30.66,
+    "m",
+    "And the call, was it any good?"
+   ],
+   [
+    30.995,
+    35.48,
+    "w",
+    "Twenty four out of thirty! And it shows the exact moment he could have handled better."
+   ],
+   [
+    35.822,
+    38.54,
+    "m",
+    "Ooh, that I want to hear!"
+   ]
+  ]
+ },
+ "company-knowledge-assistant": {
+  "duration": 34.57,
+  "from": 2.85,
+  "to": 31.37,
+  "captions": [
+   [
+    2.9,
+    "Five people, the same question"
+   ],
+   [
+    6.4,
+    "An answer, and where it came from"
+   ],
+   [
+    14,
+    "If it doesn’t know, it says so"
+   ],
+   [
+    19.91,
+    "Decide something new, and the page updates"
+   ],
+   [
+    26.22,
+    "People only see what they should"
+   ]
+  ],
+  "lines": [
+   [
+    0.7,
+    3.59,
+    "m",
+    "Five people asked me about refunds today. Five!"
+   ],
+   [
+    6,
+    10.48,
+    "w",
+    "Let them ask this instead! It answers, and it shows where the answer came from."
+   ],
+   [
+    10.698,
+    12.56,
+    "w",
+    "This part is from your team call in March!"
+   ],
+   [
+    12.903,
+    15.64,
+    "m",
+    "Okay, but what if there’s no answer?"
+   ],
+   [
+    15.977,
+    19.57,
+    "w",
+    "It says so! And the question goes on a list for someone to answer."
+   ],
+   [
+    19.913,
+    23.68,
+    "m",
+    "Oh no, we just changed refunds to forty five days!"
+   ],
+   [
+    24.016,
+    25.24,
+    "w",
+    "Then the page changes too!"
+   ],
+   [
+    25.716,
+    28.53,
+    "m",
+    "Hang on. Can everyone see everything?"
+   ],
+   [
+    28.869,
+    32.92,
+    "w",
+    "No! Support sees what support should see. You see the rest."
+   ]
+  ]
+ },
+ "coach-scheduling-portal": {
+  "duration": 36.56,
+  "from": 2.85,
+  "to": 33.36,
+  "captions": [
+   [
+    3.1,
+    "Set the pattern once"
+   ],
+   [
+    13.14,
+    "It fills the month, everyone in turn"
+   ],
+   [
+    16.29,
+    "Coaches say yes or no"
+   ],
+   [
+    23.82,
+    "A no finds the next free coach"
+   ],
+   [
+    29.87,
+    "And it’s in everyone’s own calendar"
+   ]
+  ],
+  "lines": [
+   [
+    0.7,
+    6.96,
+    "m",
+    "Every single month, I message every coach and beg them for dates!"
+   ],
+   [
+    7.297,
+    12.47,
+    "w",
+    "Set the pattern once! Live calls on Tuesdays and Thursdays, and coaches take turns."
+   ],
+   [
+    12.694,
+    14.33,
+    "w",
+    "One click, and March is full!"
+   ],
+   [
+    15.594,
+    19.68,
+    "m",
+    "Wow, that was quick! And what about the coaches?"
+   ],
+   [
+    20.025,
+    22.62,
+    "w",
+    "They see their dates on their phone, and say yes or no!"
+   ],
+   [
+    23.175,
+    25.5,
+    "m",
+    "Uh oh. Leo can’t make this one!"
+   ],
+   [
+    25.837,
+    28.93,
+    "w",
+    "So it finds who is next, and free that day. Talia!"
+   ],
+   [
+    29.272,
+    31.82,
+    "m",
+    "But I still have to update everyone’s calendar, right?"
+   ],
+   [
+    32.164,
+    34.88,
+    "w",
+    "Already done! Every coach has it in their own."
+   ]
+  ]
+ },
+ "automatic-ads": {
+  "duration": 33.87,
+  "from": 2.85,
+  "to": 30.67,
+  "captions": [
+   [
+    3,
+    "It starts with three lines"
+   ],
+   [
+    9.4,
+    "It writes the script"
+   ],
+   [
+    11.83,
+    "Then it makes every scene"
+   ],
+   [
+    16.15,
+    "If one stops, it carries on from there"
+   ],
+   [
+    19.65,
+    "Adds a voice, and cuts it together"
+   ],
+   [
+    22.05,
+    "And that’s a finished ad"
+   ],
+   [
+    28.37,
+    "And more than a hundred at the same time"
+   ]
+  ],
+  "lines": [
+   [
+    0.7,
+    4.37,
+    "m",
+    "I need a new video ad by tomorrow, and all I have is three lines!"
+   ],
+   [
+    4.713,
+    9.08,
+    "w",
+    "That’s enough! What you’re selling, how it should feel, and how long."
+   ],
+   [
+    9.302,
+    11.51,
+    "w",
+    "It writes the script and splits it into scenes."
+   ],
+   [
+    11.727,
+    12.88,
+    "w",
+    "Then it makes every scene!"
+   ],
+   [
+    13.22,
+    15.71,
+    "m",
+    "Oh no! One of the scenes just failed!"
+   ],
+   [
+    16.045,
+    19.33,
+    "w",
+    "It picks up where it left off! The others don’t have to wait."
+   ],
+   [
+    19.547,
+    21.4,
+    "w",
+    "It adds a voice and cuts it all together!"
+   ],
+   [
+    21.947,
+    25.23,
+    "m",
+    "No way! Is that really my new ad?"
+   ],
+   [
+    25.567,
+    27.96,
+    "w",
+    "It is! The finished ad is all yours."
+   ],
+   [
+    28.267,
+    30.82,
+    "w",
+    "And more than a hundred can be in progress at the same time!"
+   ]
+  ]
+ },
+ "compliance-screening-system": {
+  "duration": 29.59,
+  "from": 2.85,
+  "to": 26.39,
+  "captions": [
+   [
+    3,
+    "Two thousand names, every month"
+   ],
+   [
+    6.18,
+    "It starts by itself, at six in the morning"
+   ],
+   [
+    9.42,
+    "Every name, one at a time"
+   ],
+   [
+    13.42,
+    "A PDF for every person"
+   ],
+   [
+    18.95,
+    "It only says checked when it was checked"
+   ],
+   [
+    24.69,
+    "And the folder is in your chat"
+   ]
+  ],
+  "lines": [
+   [
+    0.7,
+    5.74,
+    "m",
+    "We have to check two thousand names against a government list. Every single month!"
+   ],
+   [
+    6.081,
+    9.1,
+    "w",
+    "On the first, at six in the morning, it starts all by itself!"
+   ],
+   [
+    9.318,
+    11.18,
+    "w",
+    "It looks up every name, one at a time."
+   ],
+   [
+    12.968,
+    14.98,
+    "m",
+    "Okay, but how do I prove we checked?"
+   ],
+   [
+    15.322,
+    18.06,
+    "w",
+    "There’s a PDF for every person, in a folder for that month!"
+   ],
+   [
+    18.404,
+    20.18,
+    "m",
+    "And what if one of them fails?"
+   ],
+   [
+    20.521,
+    24.47,
+    "w",
+    "That person’s record stays as it was. It never says checked when it wasn’t!"
+   ],
+   [
+    24.686,
+    27.43,
+    "w",
+    "And by quarter past seven, the folder is in your chat!"
+   ]
+  ]
+ }
+}

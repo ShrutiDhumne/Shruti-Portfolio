@@ -1,64 +1,50 @@
 /**
- * The contact form has no backend, because the site has no backend — it's a
- * static export. Submissions go to Web3Forms, which takes a POST and emails it
- * to you. Free, no server, works on any static host.
- *
- * SETUP (2 minutes):
- *   1. Go to https://web3forms.com — enter your email, they send you an
- *      access key. No account, no password.
- *   2. Put the key in `.env.local` for local dev:
- *          NEXT_PUBLIC_WEB3FORMS_KEY=your-key-here
- *   3. On Render: Dashboard → your service → Environment → add the same
- *      variable, then redeploy.
- *
- * Until a key is set the form still renders and validates, but tells the visitor
- * to email directly rather than silently swallowing their message — a contact
- * form that quietly drops enquiries is worse than no contact form.
+ * The contact form. Every message goes into Shruti's Google Form, "Portfolio website: new message",
+ * which keeps it under Responses and sends an email about it.
+ * The numbers are the form's own names for its questions. If you delete a question and add it again, its number changes.
  */
-
-export const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
-export const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-
-export const isFormConfigured = WEB3FORMS_KEY.length > 0;
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe9rC5iSlKPuyXQWCJjp5znVkvXCqtCyPKq1jzg_cemPcJn1A/formResponse";
+const QUESTIONS: Record<keyof FormValues, string> = {
+  name: "entry.798613429",
+  email: "entry.1802663072",
+  company: "entry.2006936176",
+  need: "entry.1763640961",
+  message: "entry.813681520",
+};
 
 export const PROJECT_TYPES = [
-  "Backend / API development",
-  "AI or LLM pipeline",
-  "Data pipeline / scraping",
-  "AI voice agent",
-  "Automation workflow",
-  "Full-time role",
+  "An AI assistant or agent",
+  "An AI voice agent",
+  "A dashboard or tracker",
+  "An automation",
+  "A backend or API",
+  "A full-time role",
   "Something else",
 ] as const;
 
-export type FormValues = {
-  name: string;
-  email: string;
-  company: string;
-  projectType: string;
-  message: string;
-};
-
+export type FormValues = { name: string; email: string; company: string; need: string; message: string };
 export type FormErrors = Partial<Record<keyof FormValues, string>>;
 
-/**
- * Validation is deliberately forgiving: a required name, an email that looks
- * like an email, and a message with something actually in it. Anything stricter
- * on a contact form just loses you leads.
- */
+/** Forgiving on purpose: a name, something that looks like an email, and a message. */
 export function validate(v: FormValues): FormErrors {
   const errors: FormErrors = {};
-
   if (!v.name.trim()) errors.name = "Please tell me your name.";
-
   const email = v.email.trim();
   if (!email) errors.email = "I need an email to reply to.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
-    errors.email = "That doesn't look like a valid email.";
-
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "That doesn’t look like a full email address.";
   const message = v.message.trim();
   if (!message) errors.message = "Tell me a bit about what you need.";
   else if (message.length < 10) errors.message = "A little more detail would help.";
-
   return errors;
+}
+
+/**
+ * Sends the message. Google doesn't let another site read its answer, so this only fails when the
+ * message couldn't leave the browser. validate() has already asked for everything the form requires.
+ */
+export async function send(v: FormValues, trap: string) {
+  if (trap) return; // a bot filled in the hidden field: say yes, send nothing
+  const body = new URLSearchParams();
+  for (const k of Object.keys(QUESTIONS) as (keyof FormValues)[]) body.set(QUESTIONS[k], v[k].trim());
+  await fetch(FORM_URL, { method: "POST", mode: "no-cors", body });
 }

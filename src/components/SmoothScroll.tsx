@@ -5,18 +5,8 @@ import Lenis from "lenis";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
 /**
- * The buttery scroll. Lenis interpolates the scroll position toward the target
- * each frame instead of jumping to it, which is what makes a page feel expensive.
- *
- * Three rules keep it from becoming the usual smooth-scroll disaster:
- *
- *  1. It is OFF under prefers-reduced-motion. Hijacking scroll is exactly the
- *     kind of motion that makes people ill, and it is the first thing to go.
- *  2. It is OFF on touch. Mobile browsers already have momentum scrolling tuned
- *     to the device; overriding it makes a phone feel broken and laggy.
- *  3. Anchor links are handed to Lenis explicitly, so `#work` still lands in the
- *     right place with the header offset honoured — a smooth-scroll library that
- *     silently breaks in-page navigation is worse than no smooth scroll.
+ * Smooth wheel scrolling. It's off for reduced motion and on touch screens, which
+ * already do this better, and it hands in-page links over so they land correctly.
  */
 export function SmoothScroll() {
   const reduced = usePrefersReducedMotion();
@@ -26,11 +16,11 @@ export function SmoothScroll() {
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      // A long, decaying tail — the curve does most of the "premium" work.
+      duration: 0.9,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       wheelMultiplier: 1,
       touchMultiplier: 1.6,
+      allowNestedScroll: true, // lists and text boxes with their own scroll keep the wheel
     });
 
     let raf = 0;
@@ -40,26 +30,30 @@ export function SmoothScroll() {
     };
     raf = requestAnimationFrame(frame);
 
-    // Keep in-page navigation working, and keep the 7rem scroll-margin honoured.
+    // Keep in-page navigation working, and honour each section's scroll-margin.
+    // It listens on the way down, before Next's own links do, or both would scroll the page.
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement)?.closest?.('a[href^="#"]');
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as HTMLElement)?.closest?.('a[href^="#"], a[href^="/#"]');
       if (!a) return;
-      const id = a.getAttribute("href")!.slice(1);
+      const href = a.getAttribute("href")!;
+      // "/#work" only scrolls when we're already on the front page.
+      if (href.startsWith("/") && location.pathname !== "/") return;
+      const id = href.slice(href.indexOf("#") + 1);
       if (!id) return;
       const target = document.getElementById(id);
       if (!target) return;
       e.preventDefault();
-      // No offset here. Lenis already honours the section's CSS scroll-margin-top
-      // (7rem, set in globals.css to clear the fixed header) — passing our own
-      // -112 on top of it applied the header clearance twice and every jump
-      // overshot by exactly 112px.
-      lenis.scrollTo(target);
+      history.pushState(null, "", `#${id}`);
+      // Worked out from where the page really is: Lenis can be a frame behind.
+      const gap = parseFloat(getComputedStyle(target).scrollMarginTop) + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      lenis.scrollTo(target.getBoundingClientRect().top + scrollY - (gap || 0));
     };
 
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, true);
 
     return () => {
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onClick, true);
       cancelAnimationFrame(raf);
       lenis.destroy();
     };

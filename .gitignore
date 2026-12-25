@@ -2,6 +2,9 @@
 
 # dependencies
 /node_modules
+/studio/node_modules
+# spoken lines: made again by `node render.mjs --voices`
+/studio/voice
 /.pnp
 .pnp.*
 .yarn/*
@@ -39,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# the photo you start from; only the cut-out in public/me is used
+/me
