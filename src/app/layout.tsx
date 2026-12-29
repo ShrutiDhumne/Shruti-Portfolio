@@ -2,9 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Geist, Instrument_Serif } from "next/font/google";
 import { profile } from "@/content/resume";
 import { THEME_SCRIPT } from "@/lib/theme-script";
-import { Footer } from "@/components/Footer";
 import { Motion } from "@/components/Motion";
-import { Nav } from "@/components/Nav";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
@@ -32,9 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="skip">Skip to content</a>
         <SmoothScroll />
         <Motion />
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

@@ -110,3 +110,9 @@ The days, hours, time zone and kind of meeting are set in [Calendly](https://cal
 - Only films you can see are playing.
 
 Built with Next.js 16 (static export), React 19, TypeScript and Lenis. The typefaces are Anton, Geist and Instrument Serif.
+
+## /projects/
+
+A page with only the projects and their silent films, made for the Upwork profile to link to. Upwork doesn't allow
+contact details, so it has no menu, email, LinkedIn or booking link, and it says "Shruti D.". It sits outside
+`src/app/(site)`, which holds the menu and footer for every other page. Keep it that way.

@@ -1,3 +1,6 @@
+"use client";
+
+// A client component on purpose: see src/app/not-found.tsx
 import { profile } from "@/content/resume";
 
 export function Footer() {
