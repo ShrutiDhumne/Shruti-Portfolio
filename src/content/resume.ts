@@ -52,7 +52,7 @@ export const experience: Role[] = [
     id: "veritas",
     company: "Veritas Technologies",
     title: "Associate software engineer",
-    period: "July 2023 to November 2024",
+    period: "January 2024 to November 2024",
     current: false,
     blurb: "I used machine learning to save developers time, and rebuilt the reports the release team read every day.",
     highlights: [],
